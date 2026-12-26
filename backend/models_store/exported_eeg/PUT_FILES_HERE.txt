@@ -1,0 +1,4 @@
+Copy these files from Google Drive -> Sleep_Disorder_EEG_Project/exported_eeg/ into this folder:
+  - spectrogram_sleep_model.keras
+  - eeg_scaler.joblib
+  - eeg_config.json

@@ -1,0 +1,29 @@
+{
+  "modality": "eeg",
+  "brain_channels": [
+    "F4-C4",
+    "C4-P4",
+    "P4-O2"
+  ],
+  "sfreq": 100.0,
+  "l_freq": 0.5,
+  "h_freq": 30.0,
+  "epoch_duration_sec": 30,
+  "nperseg": 128,
+  "noverlap": 64,
+  "window": "scipy_default_tukey_0.25",
+  "epsilon": 1e-10,
+  "input_shape": [
+    65,
+    45,
+    3
+  ],
+  "padding": "valid",
+  "class_names": [
+    "Normal",
+    "Insomnia",
+    "Narcolepsy",
+    "Sleep Apnea"
+  ],
+  "scipy_version": "1.16.3"
+}

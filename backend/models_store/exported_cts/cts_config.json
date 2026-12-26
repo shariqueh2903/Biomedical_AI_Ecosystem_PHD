@@ -1,0 +1,143 @@
+{
+  "modality": "cts",
+  "row_count": 1037,
+  "train_count": 829,
+  "test_count": 208,
+  "feature_columns": [
+    "Age",
+    "Sex",
+    "Involved_Side",
+    "BMI",
+    "Diabetes",
+    "Symptom_Duration",
+    "NRS_Pain",
+    "Nocturnal_Pain",
+    "Thenar_Weakness",
+    "CSA_Median_Nerve",
+    "PB_Flexor_Retinaculum"
+  ],
+  "numerical_features": [
+    "Age",
+    "BMI",
+    "Symptom_Duration",
+    "NRS_Pain",
+    "CSA_Median_Nerve",
+    "PB_Flexor_Retinaculum"
+  ],
+  "categorical_features": [
+    "Sex",
+    "Involved_Side",
+    "Diabetes",
+    "Nocturnal_Pain",
+    "Thenar_Weakness"
+  ],
+  "feature_meta": {
+    "Age": {
+      "type": "number",
+      "min": 18.0,
+      "max": 80.0,
+      "median": 50.0
+    },
+    "Sex": {
+      "type": "category",
+      "values": [
+        0.0,
+        1.0
+      ],
+      "mode": 1.0
+    },
+    "Involved_Side": {
+      "type": "category",
+      "values": [
+        0.0,
+        1.0
+      ],
+      "mode": 0.0
+    },
+    "BMI": {
+      "type": "number",
+      "min": 18.0,
+      "max": 40.0,
+      "median": 29.7
+    },
+    "Diabetes": {
+      "type": "category",
+      "values": [
+        0.0,
+        1.0
+      ],
+      "mode": 0.0
+    },
+    "Symptom_Duration": {
+      "type": "number",
+      "min": 1.0,
+      "max": 60.0,
+      "median": 29.0
+    },
+    "NRS_Pain": {
+      "type": "number",
+      "min": 0.0,
+      "max": 10.0,
+      "median": 4.0
+    },
+    "Nocturnal_Pain": {
+      "type": "category",
+      "values": [
+        0.0,
+        1.0
+      ],
+      "mode": 1.0
+    },
+    "Thenar_Weakness": {
+      "type": "category",
+      "values": [
+        0.0,
+        1.0
+      ],
+      "mode": 0.0
+    },
+    "CSA_Median_Nerve": {
+      "type": "number",
+      "min": 6.01,
+      "max": 19.99,
+      "median": 11.04
+    },
+    "PB_Flexor_Retinaculum": {
+      "type": "number",
+      "min": 0.1,
+      "max": 0.5,
+      "median": 0.3
+    }
+  },
+  "class_names": [
+    "Mild",
+    "Moderate",
+    "Severe"
+  ],
+  "xgb_test_accuracy": 0.9471,
+  "xgb_best_params": {
+    "learning_rate": 0.1,
+    "max_depth": 3,
+    "n_estimators": 100
+  },
+  "rf_test_accuracy": 0.9327,
+  "rf_best_params": {
+    "max_depth": 10,
+    "min_samples_split": 2,
+    "n_estimators": 100
+  },
+  "missing_values_raw": {
+    "Age": 0,
+    "Sex": 0,
+    "Involved_Side": 0,
+    "BMI": 0,
+    "Diabetes": 0,
+    "Symptom_Duration": 0,
+    "NRS_Pain": 0,
+    "Nocturnal_Pain": 0,
+    "Thenar_Weakness": 0,
+    "CSA_Median_Nerve": 0,
+    "PB_Flexor_Retinaculum": 0,
+    "Severity": 0
+  }
+}

@@ -1,0 +1,7 @@
+Copy these files from Google Drive -> Biomed_Exports/exported_cts/ into this folder:
+  - cts_xgb_model.json
+  - cts_xgb_model.joblib (optional backup)
+  - cts_rf_model.joblib
+  - cts_scaler.joblib
+  - cts_config.json
+  - demo_cts_cases.csv (optional, already in demo_samples/)

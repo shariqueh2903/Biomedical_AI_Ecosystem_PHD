@@ -1,0 +1,5 @@
+Copy these files from Google Drive -> Biomed_Exports/exported_ecg/ into this folder:
+  - ecg_model.keras
+  - ecg_config.json
+  - demo_ecg_class_0.csv (optional, already in demo_samples/)
+  - demo_ecg_class_1.csv (optional, already in demo_samples/)

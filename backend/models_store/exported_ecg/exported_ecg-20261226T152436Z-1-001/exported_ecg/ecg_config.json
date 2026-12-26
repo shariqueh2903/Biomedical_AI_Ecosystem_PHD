@@ -1,0 +1,23 @@
+{
+  "modality": "ecg",
+  "input_shape": [
+    140,
+    1
+  ],
+  "seq_len": 140,
+  "norm_type": "global_minmax",
+  "data_min": -7.090373992919922,
+  "data_max": 7.402102947235107,
+  "output_units": 5,
+  "unique_labels": [
+    0.0,
+    1.0
+  ],
+  "label_counts": {
+    "0.0": 2079,
+    "1.0": 2918
+  },
+  "params": 566405,
+  "fp32_mb": 2.16,
+  "test_accuracy": 0.9909999966621399
+}
