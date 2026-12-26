@@ -1,4 +1,4 @@
-# Biomedical AI Offline Ecosystem
+# Biomedical AI Ecosystem
 
 Offline, single-laptop diagnostic showcase for **Avinash Khemraj Ikhar's Ph.D. Defense (Kalinga University, 2026)** — uniting all three trained model brains (**ECG**, **EMG / CTS**, **Sleep EEG**) inside a FastAPI + React (Vite/TS) web app running locally on `http://127.0.0.1:8000` with zero cloud calls.
 
