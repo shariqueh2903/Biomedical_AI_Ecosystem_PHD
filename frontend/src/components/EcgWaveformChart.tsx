@@ -31,8 +31,8 @@ export const EcgWaveformChart: React.FC<Props> = ({ waveform, saliency, title, h
 
   return (
     <div className="w-full">
-      {title && <div className="text-sm font-semibold text-slate-700 mb-2">{title}</div>}
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+      {title && <div className="text-sm font-semibold text-slate-800 mb-2">{title}</div>}
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto bg-slate-50/90 rounded-xl border border-slate-200/90">
         {/* Horizontal grid */}
         {yTicks.map((t) => {
           const y = padT + (1 - t) * plotH;
@@ -78,7 +78,7 @@ export const EcgWaveformChart: React.FC<Props> = ({ waveform, saliency, title, h
         </text>
       </svg>
       {saliency && (
-        <div className="flex items-center gap-4 text-xs text-slate-500 mt-1.5">
+        <div className="flex items-center gap-4 text-xs text-slate-600 mt-1.5">
           <span className="flex items-center gap-1.5">
             <span className="inline-block w-3 h-0.5 bg-blue-700" /> ECG Waveform
           </span>

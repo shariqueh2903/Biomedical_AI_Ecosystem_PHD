@@ -79,9 +79,9 @@ export const SpectrogramCanvas: React.FC<Props> = ({ matrix, mode, title, subtit
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between">
         <span className="text-xs font-semibold text-slate-800">{title}</span>
-        {subtitle && <span className="text-[11px] text-slate-500">{subtitle}</span>}
+        {subtitle && <span className="text-xs text-slate-600">{subtitle}</span>}
       </div>
-      <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+      <div className="relative rounded-xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-sm">
         <canvas ref={canvasRef} className="w-full h-44 block" style={{ imageRendering: 'auto' }} />
         <div className="absolute left-1.5 top-1 text-[10px] font-semibold text-white/90 drop-shadow">50 Hz</div>
         <div className="absolute left-1.5 bottom-1 text-[10px] font-semibold text-white/90 drop-shadow">0 Hz</div>

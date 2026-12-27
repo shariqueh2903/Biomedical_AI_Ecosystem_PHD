@@ -15,7 +15,7 @@ export const ShapBarChart: React.FC<Props> = ({ items, targetClass, baseVal, fin
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
         <span>
           Target class: <strong className="text-slate-900">{targetClass}</strong> · Base log-odds:{' '}
           <strong className="text-slate-900">{baseVal.toFixed(3)}</strong> → Final:{' '}
@@ -34,7 +34,7 @@ export const ShapBarChart: React.FC<Props> = ({ items, targetClass, baseVal, fin
             <div key={it.feature} className="grid grid-cols-12 items-center gap-2 text-xs">
               <div className="col-span-4 truncate font-medium text-slate-700" title={it.feature}>
                 {it.feature.replace(/_/g, ' ')}{' '}
-                <span className="text-slate-400 font-normal">({it.raw_value.toFixed(2)})</span>
+                <span className="text-slate-500 font-normal">({it.raw_value.toFixed(2)})</span>
               </div>
               <div className="col-span-6 flex items-center bg-slate-100 rounded-md h-5 relative overflow-hidden">
                 <div className="absolute left-1/2 top-0 bottom-0 w-px bg-slate-300 z-10" />
@@ -59,7 +59,7 @@ export const ShapBarChart: React.FC<Props> = ({ items, targetClass, baseVal, fin
         })}
       </div>
 
-      <div className="flex items-center gap-4 text-[11px] text-slate-500 pt-1">
+      <div className="flex items-center gap-4 text-xs text-slate-600 pt-1">
         <span className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" /> Pushes toward {targetClass}
         </span>

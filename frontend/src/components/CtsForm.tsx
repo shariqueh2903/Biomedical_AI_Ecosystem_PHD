@@ -49,7 +49,7 @@ const LABELS: Record<string, { label: string; hint: string; options?: { val: num
   CSA_Median_Nerve: { label: 'Median Nerve CSA (mm²)', hint: 'Ultrasound · Training range: 6.0–20.0 mm²' },
   PB_Flexor_Retinaculum: {
     label: 'Palmar Bowing (PB)',
-    hint: 'IMPORTANT: Model expects 0.10–0.50 (verify units!)',
+    hint: 'Expected scale: 0.10–0.50 (verify clinical units)',
   },
 };
 
@@ -105,7 +105,7 @@ export const CtsForm: React.FC<Props> = ({ columns, values, meta, extractedKeys 
                 }`}
               />
             )}
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-600">
               {info.hint}
               {!info.options && fm?.min !== undefined && fm?.max !== undefined && col !== 'PB_Flexor_Retinaculum'
                 ? ` · [${fm.min}–${fm.max}]`

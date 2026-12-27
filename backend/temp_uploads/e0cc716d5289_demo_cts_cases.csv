@@ -1,0 +1,4 @@
+Age,Sex,Involved_Side,BMI,Diabetes,Symptom_Duration,NRS_Pain,Nocturnal_Pain,Thenar_Weakness,CSA_Median_Nerve,PB_Flexor_Retinaculum,Expected_Severity
+69.0,1.0,1.0,26.9,0.0,10.0,2.0,1.0,0.0,7.398300591147693,0.36,Mild
+40.0,1.0,0.0,24.8,0.0,42.0,4.0,1.0,0.0,14.55326595517334,0.42,Moderate
+34.0,0.0,1.0,37.5,1.0,51.0,10.0,1.0,1.0,19.124750080975275,0.48,Severe

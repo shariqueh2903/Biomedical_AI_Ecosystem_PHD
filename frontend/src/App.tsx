@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   Brain,
-  CheckCircle2,
   Cpu,
   Database,
   FileUp,
@@ -14,7 +13,6 @@ import {
   Sparkles,
   Upload,
   X,
-  XCircle,
 } from 'lucide-react';
 import {
   fetchDemoSamples,
@@ -61,7 +59,7 @@ export default function App() {
       setHealth(h);
       setDemos(d.samples || []);
     } catch (e: any) {
-      setError(`Backend offline or unreachable: ${e?.message}. Make sure Start_Biomedical_AI.bat is running.`);
+      setError(`Unable to reach the local diagnostic server. Please verify the application service is running.${e?.message ? ` (${e.message})` : ''}`);
     }
   };
 
@@ -117,7 +115,7 @@ export default function App() {
   const openManualCts = () => {
     const cfg = health?.tracks.cts.config;
     if (!cfg) {
-      setError('CTS model is not loaded yet. Copy exported_cts/ into backend/models_store/.');
+      setError('CTS model pipeline is not currently loaded. Please check the Diagnostic Model Registry.');
       return;
     }
     const defaults: Record<string, any> = {};
@@ -194,58 +192,66 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FB]">
       {/* Header */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={resetAll}>
-            <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-inner">
+      <header className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white border-b border-slate-800/80 sticky top-0 z-30 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 cursor-pointer group" onClick={resetAll}>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md shadow-blue-900/40 ring-1 ring-white/15 transition-transform group-hover:scale-105">
               <Activity className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight leading-tight">
-                Biomedical AI Offline Ecosystem
+              <h1 className="text-base sm:text-lg font-bold tracking-tight leading-tight text-white">
+                BioMedAI Clinical Suite
               </h1>
-              <p className="text-[11px] text-slate-300">
-                Multi-Modal Diagnostics · Heart (ECG) · Nerve (EMG/CTS) · Brain & Sleep (EEG)
+              <p className="text-[11px] text-slate-300 tracking-wide">
+                Multi-Modal Diagnostics · ECG · EMG / CTS · Sleep EEG
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {health &&
-              (['ecg', 'cts', 'eeg'] as Modality[]).map((t) => {
-                const ok = health.tracks[t].loaded;
-                return (
-                  <span
-                    key={t}
-                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${
-                      ok
-                        ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
-                        : 'bg-amber-500/15 border-amber-400/40 text-amber-200'
-                    }`}
-                  >
-                    {ok ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
-                    {t.toUpperCase()}
-                  </span>
-                );
-              })}
+            {health && (
+              <div className="hidden sm:flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-1.5 py-1">
+                {(['ecg', 'cts', 'eeg'] as Modality[]).map((t) => {
+                  const ok = health.tracks[t].loaded;
+                  return (
+                    <span
+                      key={t}
+                      className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                        ok ? 'bg-emerald-500/15 text-emerald-200' : 'bg-amber-500/15 text-amber-200'
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${ok ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.85)]' : 'bg-amber-400'}`}
+                      />
+                      {t.toUpperCase()}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
 
             <button
               onClick={() => setShowAudit(true)}
-              className="inline-flex items-center gap-1 text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg"
+              className="inline-flex items-center gap-1.5 text-xs font-medium bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 px-3 py-1.5 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-sky-400/50"
             >
-              <Database className="w-3.5 h-3.5" /> Model Specs
+              <Database className="w-3.5 h-3.5 text-sky-300" /> Model Specs
             </button>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-200 bg-sky-500/15 border border-sky-400/30 px-2.5 py-1 rounded-full">
-              <ShieldCheck className="w-3.5 h-3.5" /> Offline Local PC
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-teal-200 bg-teal-500/15 border border-teal-400/30 px-2.5 py-1 rounded-full">
+              <ShieldCheck className="w-3.5 h-3.5 text-teal-300" /> Private On-Premise
             </span>
           </div>
         </div>
       </header>
 
       {/* Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
+      <main
+        className={`flex-1 w-full ${
+          !result && !inspectData ? 'hero-backdrop' : ''
+        }`}
+      >
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
         {error && (
           <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-4 py-3 text-sm flex items-start justify-between gap-3">
             <span>{error}</span>
@@ -268,17 +274,17 @@ export default function App() {
           <div className="card p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-blue-600 text-white">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-gradient-to-r from-blue-600 to-sky-600 text-white shadow-sm">
                     Step 2 · Verify {inspectData.modality.toUpperCase()} Input
                   </span>
-                  <span className="text-xs text-slate-500">{inspectData.detect_reason}</span>
+                  <span className="text-xs text-slate-600">{inspectData.detect_reason}</span>
                 </div>
                 <h2 className="text-xl font-bold text-slate-900 mt-1">{inspectData.preview.filename}</h2>
               </div>
               <button
                 onClick={resetAll}
-                className="text-xs font-medium text-slate-600 hover:text-slate-900 border border-slate-200 px-3 py-1.5 rounded-lg"
+                className="text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-blue-100"
               >
                 ← Choose Different File
               </button>
@@ -311,12 +317,12 @@ export default function App() {
                       placeholder="Auto / 360"
                       value={ecgSfreq}
                       onChange={(e) => setEcgSfreq(e.target.value)}
-                      className="border border-slate-300 rounded-lg px-3 py-2 text-sm w-40 outline-none focus:border-blue-600"
+                      className="input-clinical w-40"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Safety Confidence Threshold ({(threshold * 100).toFixed(0)}%)
+                      Confidence Threshold ({(threshold * 100).toFixed(0)}%)
                     </label>
                     <input
                       type="range"
@@ -325,7 +331,7 @@ export default function App() {
                       step="0.05"
                       value={threshold}
                       onChange={(e) => setThreshold(Number(e.target.value))}
-                      className="w-44"
+                      className="w-44 accent-blue-600"
                     />
                   </div>
                 </div>
@@ -419,12 +425,12 @@ export default function App() {
                       max={Math.max(0, (inspectData.preview.estimated_epochs || 1) - 1)}
                       value={eegStart}
                       onChange={(e) => setEegStart(Number(e.target.value))}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      className="input-clinical w-full"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Epochs to Analyze (max 120 for fast live demo)
+                      Epochs to Analyze (up to 120 epochs per analysis)
                     </label>
                     <input
                       type="number"
@@ -432,7 +438,7 @@ export default function App() {
                       max={120}
                       value={eegMax}
                       onChange={(e) => setEegMax(Number(e.target.value))}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      className="input-clinical w-full"
                     />
                   </div>
                   {inspectData.preview.file_type === 'csv' && (
@@ -442,13 +448,13 @@ export default function App() {
                         type="number"
                         value={eegCsvFs}
                         onChange={(e) => setEegCsvFs(Number(e.target.value))}
-                        className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                        className="input-clinical w-full"
                       />
                     </div>
                   )}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      AASM Demo Confidence Threshold ({(threshold * 100).toFixed(0)}%)
+                      Clinical Confidence Threshold ({(threshold * 100).toFixed(0)}%)
                     </label>
                     <input
                       type="range"
@@ -457,7 +463,7 @@ export default function App() {
                       step="0.05"
                       value={threshold}
                       onChange={(e) => setThreshold(Number(e.target.value))}
-                      className="w-full mt-2"
+                      className="w-full mt-2 accent-indigo-600"
                     />
                   </div>
                 </div>
@@ -468,54 +474,57 @@ export default function App() {
               <button
                 onClick={() => handleRunAnalysis(0)}
                 disabled={busy}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition disabled:opacity-50"
+                className="btn-primary-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-300"
               >
                 <Play className="w-4 h-4 fill-current" />
-                {busy ? 'Running Offline AI...' : 'Run AI Analysis & XAI'}
+                {busy ? 'Running Analysis...' : 'Run Analysis & Explainability'}
               </button>
             </div>
           </div>
         ) : (
           /* Step 1: Unified Input Hub */
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Hero intro */}
-            <div className="text-center max-w-3xl mx-auto space-y-2 py-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
-                <Sparkles className="w-3.5 h-3.5" /> Ph.D. Live Defense Demonstration · Kalinga University, 2026
+            <div className="text-center max-w-3xl mx-auto space-y-2 pt-1 pb-1">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-800 bg-sky-50 border border-sky-200/90 px-3 py-1 rounded-full shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-sky-600" /> Explainable Multi-Modal Clinical Intelligence
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Upload Any Clinical Signal or Lab Report
+              <h2 className="text-2xl sm:text-[34px] font-extrabold text-slate-900 tracking-tight leading-tight">
+                Precision Diagnostics for Biomedical Signals
               </h2>
-              <p className="text-sm text-slate-600">
-                Drop ECG waveforms, EMG/CTS clinical tables or PDFs, or Sleep EEG recordings (.edf). The offline router
-                validates format, runs the dedicated AI brain, and generates explainable clinical triage locally.
+              <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                Upload cardiac waveforms (ECG), neuromuscular clinical reports (EMG/CTS), or overnight sleep recordings
+                (EEG). The platform detects the signal modality, executes the validated model pipeline, and delivers
+                explainable clinical insights locally.
               </p>
             </div>
 
-            {/* Track Switcher */}
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {[
-                { id: 'auto', label: 'Auto-Detect Format', icon: Cpu },
-                { id: 'ecg', label: 'Heart (ECG)', icon: HeartPulse },
-                { id: 'cts', label: 'Nerve / CTS (EMG)', icon: Activity },
-                { id: 'eeg', label: 'Sleep (EEG / EDF)', icon: Brain },
-              ].map((tab) => {
-                const Icon = tab.icon;
-                const active = hint === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setHint(tab.id as any)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition ${
-                      active
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" /> {tab.label}
-                  </button>
-                );
-              })}
+            {/* Track Switcher (Segmented Pill Container) */}
+            <div className="flex justify-center">
+              <div className="inline-flex flex-wrap items-center justify-center gap-1 bg-slate-200/60 p-1 rounded-2xl border border-slate-200/80">
+                {[
+                  { id: 'auto', label: 'Auto-Detect', icon: Cpu },
+                  { id: 'ecg', label: 'Heart (ECG)', icon: HeartPulse },
+                  { id: 'cts', label: 'Nerve / CTS (EMG)', icon: Activity },
+                  { id: 'eeg', label: 'Sleep (EEG)', icon: Brain },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const active = hint === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setHint(tab.id as any)}
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-200 ${
+                        active
+                          ? 'bg-slate-900 text-white shadow-sm'
+                          : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" /> {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Drag & Drop Hub */}
@@ -532,8 +541,10 @@ export default function App() {
                 if (f) handleFile(f);
               }}
               onClick={() => fileInputRef.current?.click()}
-              className={`card p-10 text-center cursor-pointer border-2 border-dashed transition ${
-                dragActive ? 'border-blue-600 bg-blue-50/70' : 'border-slate-300 hover:border-blue-400 hover:bg-slate-50/70'
+              className={`rounded-2xl px-6 py-7 sm:py-8 text-center cursor-pointer border-2 border-dashed transition-all duration-200 bg-gradient-to-b from-white to-sky-50/35 shadow-[0_1px_3px_rgba(15,23,42,0.05),0_8px_24px_-12px_rgba(15,23,42,0.07)] ${
+                dragActive
+                  ? 'border-blue-600 bg-blue-50/70 scale-[1.005]'
+                  : 'border-sky-200 hover:border-blue-500 hover:from-white hover:to-sky-50/70'
               }`}
             >
               <input
@@ -547,64 +558,85 @@ export default function App() {
                   e.target.value = '';
                 }}
               />
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 text-blue-600 ring-1 ring-blue-100 shadow-sm flex items-center justify-center mb-3">
                 {busy ? <RefreshCw className="w-7 h-7 animate-spin" /> : <Upload className="w-7 h-7" />}
               </div>
-              <div className="text-lg font-bold text-slate-900">
-                {busy ? 'Inspecting signal & format...' : 'Drag & drop file here, or click to browse'}
+              <div className="text-base sm:text-lg font-bold text-slate-900">
+                {busy ? 'Inspecting signal & format...' : 'Drag & drop a clinical file here, or click to browse'}
               </div>
-              <p className="text-xs text-slate-500 mt-1.5">
-                Supported: <strong>.edf / .bdf / .fif</strong> (Sleep EEG) · <strong>.csv / .txt / .npy / .dat</strong> (ECG) ·{' '}
-                <strong>.csv / .xlsx / .pdf / .png</strong> (CTS Lab Reports)
-              </p>
-              <div className="mt-4 inline-flex items-center gap-2 text-xs text-slate-500">
-                <FileUp className="w-3.5 h-3.5" /> Zero cloud uploads — processed 100% locally in RAM
+
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200/80 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                  <strong className="font-semibold">EEG:</strong> .edf / .bdf / .fif
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200/80 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                  <strong className="font-semibold">ECG:</strong> .csv / .txt / .npy / .dat
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200/80 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
+                  <strong className="font-semibold">CTS:</strong> .csv / .xlsx / .pdf / .png
+                </span>
+              </div>
+
+              <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                <FileUp className="w-3.5 h-3.5 text-teal-600" /> On-premise processing · Patient data never leaves this
+                workstation
               </div>
             </div>
 
-            {/* Quick Action Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="card p-5 space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-rose-50 text-rose-600">
+            {/* Equal-Height Color-Graded Track Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+              {/* Track 01 · ECG */}
+              <div className="card-interactive border-t-4 border-t-rose-500 p-5 flex flex-col h-full justify-between gap-4 hover:bg-rose-50/20">
+                <div className="flex items-start gap-3">
+                  <div className="p-2.5 rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100 shrink-0">
                     <HeartPulse className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Track 01 · Heart (ECG)</h3>
-                    <p className="text-[11px] text-slate-500">1D-CNN · 140-pt beat · Normal vs. Abnormal</p>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600">Track 01</div>
+                    <h3 className="text-sm font-bold text-slate-900">Heart Rhythm (ECG)</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">1D-CNN · 140-Point Beat · Gradient Saliency</p>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
                   {demos
                     .filter((d) => d.modality === 'ecg')
                     .map((d) => (
                       <button
                         key={d.name}
                         onClick={() => handleDemo(d.name)}
-                        className="text-xs font-medium bg-slate-50 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 px-2.5 py-1.5 rounded-lg"
+                        className="text-xs font-semibold bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 px-3 py-1.5 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-rose-200"
                       >
-                        Try {d.name.includes('class_0') ? 'Normal Beat' : d.name.includes('class_1') ? 'Abnormal Beat' : d.name}
+                        {d.name.includes('class_0')
+                          ? 'Normal Sample'
+                          : d.name.includes('class_1')
+                          ? 'Abnormal Sample'
+                          : d.name}
                       </button>
                     ))}
                 </div>
               </div>
 
-              <div className="card p-5 space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-blue-50 text-blue-600">
+              {/* Track 02 · CTS */}
+              <div className="card-interactive border-t-4 border-t-sky-600 p-5 flex flex-col h-full justify-between gap-4 hover:bg-sky-50/20">
+                <div className="flex items-start gap-3">
+                  <div className="p-2.5 rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100 shrink-0">
                     <Activity className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Track 02 · Nerve (CTS)</h3>
-                    <p className="text-[11px] text-slate-500">XGBoost + RF + TreeSHAP · 11 features</p>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-sky-600">Track 02</div>
+                    <h3 className="text-sm font-bold text-slate-900">Nerve &amp; Muscle (CTS)</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">XGBoost + Random Forest · 11 Features · TreeSHAP</p>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
                   <button
                     onClick={openManualCts}
-                    className="text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg"
+                    className="btn-primary-gradient text-xs px-3 py-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-200"
                   >
-                    + Manual Entry Form
+                    Clinical Entry Form
                   </button>
                   {demos
                     .filter((d) => d.modality === 'cts')
@@ -612,65 +644,76 @@ export default function App() {
                       <button
                         key={d.name}
                         onClick={() => handleDemo(d.name)}
-                        className="text-xs font-medium bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 px-2.5 py-1.5 rounded-lg"
+                        className="text-xs font-semibold bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 hover:border-sky-200 px-3 py-1.5 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-sky-200"
                       >
-                        Load Demo Cases
+                        Sample Cases
                       </button>
                     ))}
                 </div>
               </div>
 
-              <div className="card p-5 space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-purple-50 text-purple-600">
+              {/* Track 03 · EEG */}
+              <div className="card-interactive border-t-4 border-t-indigo-500 p-5 flex flex-col h-full justify-between gap-4 hover:bg-indigo-50/20">
+                <div className="flex items-start gap-3">
+                  <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100 shrink-0">
                     <Brain className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Track 03 · Sleep (EEG)</h3>
-                    <p className="text-[11px] text-slate-500">2D-CNN STFT · 4 Sleep Classes · IG Heatmap</p>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Track 03</div>
+                    <h3 className="text-sm font-bold text-slate-900">Brain &amp; Sleep (EEG)</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">2D-CNN STFT · 4 Sleep Classes · IG Heatmap</p>
                   </div>
                 </div>
-                {demos.some((d) => d.modality === 'eeg') ? (
-                  <div className="flex flex-wrap gap-2">
-                    {demos
-                      .filter((d) => d.modality === 'eeg')
-                      .map((d) => (
-                        <button
-                          key={d.name}
-                          onClick={() => handleDemo(d.name)}
-                          className="text-xs font-medium bg-slate-50 hover:bg-purple-50 hover:text-purple-700 border border-slate-200 px-2.5 py-1.5 rounded-lg"
-                        >
-                          Try {d.name}
-                        </button>
-                      ))}
-                  </div>
-                ) : (
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Drop any CAP Sleep <strong>.edf</strong> file (e.g., <code>n1.edf</code>, <code>ins1.edf</code>,{' '}
-                    <code>sdb1.edf</code>) above — or copy a trimmed clip into <code>demo_samples/</code>.
-                  </p>
-                )}
+                <div className="pt-2 border-t border-slate-100">
+                  {demos.some((d) => d.modality === 'eeg') ? (
+                    <div className="flex flex-wrap gap-2">
+                      {demos
+                        .filter((d) => d.modality === 'eeg')
+                        .map((d) => (
+                          <button
+                            key={d.name}
+                            onClick={() => handleDemo(d.name)}
+                            className="text-xs font-semibold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 px-3 py-1.5 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                          >
+                            {d.name}
+                          </button>
+                        ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Upload any overnight PSG recording (.edf, .bdf, or .fif) above for automated 4-class sleep
+                      analysis and spectrogram attribution.
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
           </div>
         )}
+        </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-3.5 px-4 text-center text-[11px] text-slate-500">
-        Research Decision-Support Prototype · Avinash Khemraj Ikhar (Ph.D. Defense, Kalinga University, 2026) · Offline
-        Local Execution (HIPAA/GDPR-Style Data Minimization)
+      <footer className="border-t border-slate-200/80 bg-white py-3 px-4 text-center text-xs text-slate-600">
+        BioMedAI Clinical Suite · Clinical Decision-Support System · Developed by Avinash Khemraj Ikhar · Kalinga
+        University, 2026 · On-Premise Privacy Architecture
       </footer>
 
-      {/* Model Audit Modal */}
+      {/* Diagnostic Model Registry Modal */}
       {showAudit && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200/80 space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Info className="w-5 h-5 text-blue-600" /> Loaded Model Registry & Verification
+                <span className="p-1.5 rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+                  <Info className="w-4 h-4" />
+                </span>
+                Diagnostic Model Registry
               </h3>
-              <button onClick={() => setShowAudit(false)} className="text-slate-400 hover:text-slate-700">
+              <button
+                onClick={() => setShowAudit(false)}
+                className="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -678,22 +721,36 @@ export default function App() {
               <div className="space-y-3">
                 {(['ecg', 'cts', 'eeg'] as Modality[]).map((t) => {
                   const info = health.tracks[t];
+                  const accent =
+                    t === 'ecg'
+                      ? 'border-l-rose-500'
+                      : t === 'cts'
+                      ? 'border-l-sky-600'
+                      : 'border-l-indigo-500';
                   return (
-                    <div key={t} className="border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs">
+                    <div
+                      key={t}
+                      className={`border border-slate-200/90 border-l-4 ${accent} rounded-xl p-4 space-y-1.5 text-xs bg-slate-50/40`}
+                    >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-sm uppercase text-slate-900">{t} Model Brain</span>
+                        <span className="font-bold text-sm uppercase text-slate-900">{t} Model Pipeline</span>
                         <span
-                          className={`px-2 py-0.5 rounded-full font-semibold ${
-                            info.loaded ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${
+                            info.loaded
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-rose-50 text-rose-700 border border-rose-200'
                           }`}
                         >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${info.loaded ? 'bg-emerald-500' : 'bg-rose-500'}`}
+                          />
                           {info.loaded ? `Loaded (${info.file_mb ?? '?'} MB)` : 'Missing'}
                         </span>
                       </div>
                       {info.error && <div className="text-rose-600 font-medium">{info.error}</div>}
-                      {info.architecture && <div className="text-slate-700">{info.architecture}</div>}
+                      {info.architecture && <div className="text-slate-700 font-medium">{info.architecture}</div>}
                       {info.config && (
-                        <div className="text-slate-500 font-mono text-[10px] bg-slate-50 p-2 rounded-lg overflow-x-auto">
+                        <div className="text-slate-700 font-mono text-[11px] bg-white border border-slate-200/80 p-2.5 rounded-lg overflow-x-auto">
                           {JSON.stringify(
                             {
                               test_accuracy:
@@ -717,7 +774,7 @@ export default function App() {
                   <button
                     onClick={handleReload}
                     disabled={busy}
-                    className="inline-flex items-center gap-1.5 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-slate-800"
+                    className="inline-flex items-center gap-1.5 bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-slate-800 transition focus:outline-none focus:ring-2 focus:ring-slate-300"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${busy ? 'animate-spin' : ''}`} /> Reload Models from Disk
                   </button>

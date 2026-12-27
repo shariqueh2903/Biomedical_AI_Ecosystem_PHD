@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
             pass
 
 
-app = FastAPI(title="Biomedical AI Offline Ecosystem", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="BioMedAI Clinical Suite", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -251,7 +251,7 @@ def predict_eeg(req: EegPredictRequest):
 
 class PdfRequest(BaseModel):
     result: Dict[str, Any]
-    patient_ref: str = "DEMO-PATIENT"
+    patient_ref: str = "CASE-001"
 
 
 @app.post("/api/report/pdf")

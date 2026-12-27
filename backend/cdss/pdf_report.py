@@ -72,7 +72,7 @@ def _make_chart_png(result: Dict[str, Any]) -> io.BytesIO:
     return buf
 
 
-def generate_pdf_report(result: Dict[str, Any], patient_ref: str = "DEMO-PATIENT") -> bytes:
+def generate_pdf_report(result: Dict[str, Any], patient_ref: str = "CASE-001") -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
@@ -87,9 +87,9 @@ def generate_pdf_report(result: Dict[str, Any], patient_ref: str = "DEMO-PATIENT
     disc_style = ParagraphStyle("D", parent=styles["Normal"], fontSize=8, leading=11, textColor=colors.HexColor("#991B1B"))
 
     story = [
-        Paragraph("Biomedical AI Decision-Support Report", title_style),
+        Paragraph("BioMedAI Clinical Suite — Decision-Support Report", title_style),
         Paragraph(
-            f"Offline Clinical Ecosystem (Ph.D. Research Prototype — Kalinga University, 2026)  |  "
+            f"BioMedAI Clinical Suite  |  On-Premise Decision-Support System  |  "
             f"Patient Ref: <b>{escape(patient_ref)}</b>  |  Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}",
             sub_style,
         ),
@@ -145,7 +145,7 @@ def generate_pdf_report(result: Dict[str, Any], patient_ref: str = "DEMO-PATIENT
         story.append(Paragraph(f"• {escape(rec)}", body_style))
 
     story.append(Spacer(1, 14))
-    disc_tbl = Table([[Paragraph(f"<b>IMPORTANT:</b> {escape(result['triage']['disclaimer'])}", disc_style)]], colWidths=[7.0 * inch])
+    disc_tbl = Table([[Paragraph(f"<b>Clinical Notice:</b> {escape(result['triage']['disclaimer'])}", disc_style)]], colWidths=[7.0 * inch])
     disc_tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FEF2F2")),
         ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor("#FCA5A5")),

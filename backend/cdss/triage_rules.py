@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 DISCLAIMER = (
-    "Research Decision-Support Prototype Only — This offline AI output assists screening "
-    "and academic demonstration; final diagnosis and treatment require a qualified physician."
+    "Decision-Support System Notice — This AI-assisted analysis is intended for screening "
+    "and research evaluation only; final diagnosis and treatment require a qualified physician."
 )
 
 
@@ -112,6 +112,6 @@ def build_eeg_triage(
         summary = ", ".join(f"{k}: {v}/{total_epochs}" for k, v in class_counts.items() if v > 0)
         recs.append(f"Epoch breakdown across {total_epochs} analyzed 30s clips -> {summary}.")
     if low_conf:
-        recs.insert(0, f"Confidence ({confidence*100:.1f}%) is below AASM-demo threshold ({threshold*100:.0f}%) — manual sleep-specialist scoring recommended.")
+        recs.insert(0, f"Confidence ({confidence*100:.1f}%) is below confidence threshold ({threshold*100:.0f}%) — manual sleep-specialist scoring recommended.")
 
     return {"status": status, "urgency": urgency, "recommendations": recs, "disclaimer": DISCLAIMER}

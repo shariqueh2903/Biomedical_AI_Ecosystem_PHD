@@ -21,7 +21,7 @@ const SLEEP_COLORS: Record<number, string> = {
 };
 
 export const ResultDashboard: React.FC<Props> = ({ result, onReset, onSelectEegEpoch, loadingEpoch }) => {
-  const [patientRef, setPatientRef] = useState('DEMO-PATIENT-01');
+  const [patientRef, setPatientRef] = useState('CASE-2026-001');
   const [downloading, setDownloading] = useState(false);
 
   const isHealthy =
@@ -49,10 +49,10 @@ export const ResultDashboard: React.FC<Props> = ({ result, onReset, onSelectEegE
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-white">
                 {result.modality === 'ecg'
-                  ? 'Track 01 · Heart ECG'
+                  ? 'Track 01 · Heart Rhythm (ECG)'
                   : result.modality === 'cts'
-                  ? 'Track 02 · Nerve CTS'
-                  : 'Track 03 · Sleep EEG'}
+                  ? 'Track 02 · Nerve & Muscle (CTS)'
+                  : 'Track 03 · Brain & Sleep (EEG)'}
               </span>
               <span
                 className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
@@ -104,12 +104,12 @@ export const ResultDashboard: React.FC<Props> = ({ result, onReset, onSelectEegE
                   value={patientRef}
                   onChange={(e) => setPatientRef(e.target.value)}
                   placeholder="Patient Ref ID"
-                  className="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 w-36 outline-none focus:border-blue-600"
+                  className="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 w-36 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                 />
                 <button
                   onClick={handlePdf}
                   disabled={downloading}
-                  className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition disabled:opacity-50"
+                  className="btn-primary-gradient inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {downloading ? 'Building...' : 'PDF Report'}
@@ -128,7 +128,7 @@ export const ResultDashboard: React.FC<Props> = ({ result, onReset, onSelectEegE
         {result.low_confidence && (
           <div className="mt-4 flex items-center gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2">
             <ShieldAlert className="w-4 h-4 shrink-0" />
-            Low confidence alert: score is below the safety threshold ({(result.threshold_used * 100).toFixed(0)}%).
+            Low confidence alert: score is below the confidence threshold ({(result.threshold_used * 100).toFixed(0)}%).
             Recommend manual specialist confirmation.
           </div>
         )}
@@ -209,8 +209,8 @@ export const ResultDashboard: React.FC<Props> = ({ result, onReset, onSelectEegE
                 <li key={i}>{rec}</li>
               ))}
             </ul>
-            <div className="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-800 leading-relaxed">
-              <strong>Disclaimer:</strong> {result.triage.disclaimer}
+            <div className="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 leading-relaxed">
+              <strong>Clinical Notice:</strong> {result.triage.disclaimer}
             </div>
           </div>
         </div>
